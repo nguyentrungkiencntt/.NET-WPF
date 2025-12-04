@@ -1,0 +1,83 @@
+﻿<Window x:Class="WPF_QUANLYTHUVIEN_NguyenTrungKien.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF_QUANLYTHUVIEN_NguyenTrungKien"
+        mc:Ignorable="d"
+        Title="Quản Lý Thư Viện" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1.5*" />
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="0.5*" />
+        </Grid.RowDefinitions>
+        <GroupBox Header="Thông tin sách" Margin="5">
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Mã sách: " VerticalAlignment="Center" Margin="20 0 0 0" FontWeight="Bold" FontSize="14" Grid.Column="0" Grid.Row="0" />
+                    <TextBox x:Name="txt_masach" Padding="4 5" Grid.Column="1" VerticalAlignment="Center" Height="30" Grid.Row="0" />
+                    <TextBox x:Name="txt_tuasach" Grid.Column="1" Padding="4 5" VerticalAlignment="Center" Height="30" Grid.Row="1" />
+                    <Label Content="Tựa sách: " VerticalAlignment="Center" Margin="20 0 0 0" FontWeight="Bold" FontSize="14" Grid.Column="0" Grid.Row="1" />
+                    <Label Content="Tác giả: " VerticalAlignment="Center" Margin="20 0 0 0" FontWeight="Bold" FontSize="14" Grid.Column="0" Grid.Row="2" />
+                    <TextBox x:Name="txt_tacgia" Grid.Column="1" Padding="4 5" VerticalAlignment="Center" Height="30" Grid.Row="2" />
+                </Grid>
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Thể loại: " VerticalAlignment="Center" Margin="20 0 0 0" FontWeight="Bold" FontSize="14" Grid.Column="0" Grid.Row="0" />
+                    <ComboBox x:Name="cbx_thsach" Grid.Column="1" Padding="4 5" VerticalAlignment="Center" Height="30" Grid.Row="0" >
+                        
+                    </ComboBox>
+                    <TextBox x:Name="txt_namxb" Padding="4 5" Grid.Column="1" VerticalAlignment="Center" Height="30" Grid.Row="1" />
+                    <Label Content="Năm xuất bản: " VerticalAlignment="Center" Margin="20 0 0 0" FontWeight="Bold" FontSize="14" Grid.Column="0" Grid.Row="1" />
+                    <Label Content="Tìm kiếm: " VerticalAlignment="Center" Margin="20 0 0 0" FontWeight="Bold" FontSize="14" Grid.Column="0" Grid.Row="2" />
+                    <TextBox x:Name="txt_search" Grid.Column="1" Padding="4 5" VerticalAlignment="Center" Height="30" Grid.Row="2" />
+
+                </Grid>
+            </Grid>
+        </GroupBox>
+        <GroupBox Header="Danh sách sách" Margin="5" Grid.Row="1">
+            <DataGrid x:Name="DG_Sach" AutoGenerateColumns="False" Margin="5" Grid.Row="1" SelectionChanged="DG_Sach_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã sách" Width="*" Binding="{Binding MaSach}" />
+                    <DataGridTextColumn Header="Tựa sách" Width="*" Binding="{Binding TuaSach}" />
+                    <DataGridTextColumn Header="Tác giả" Width="*" Binding="{Binding TacGia}" />
+                    <DataGridTextColumn Header="Năm Xuất Bản" Width="*" Binding="{Binding NamXB}" />
+                    <DataGridTextColumn Header="Mã Thể loại" Width="*" Binding="{Binding THELOAI.MaTL}" />
+                    <DataGridTextColumn Header="Tên Thể loại" Width="*" Binding="{Binding THELOAI.TenTL}" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+        <Grid Grid.Row="2" VerticalAlignment="Center">
+            <WrapPanel HorizontalAlignment="Center">
+                <Button Content="Thêm" Width="100" Padding="4 5" Margin="10 0" Click="AddBook" />
+                <Button Content="Sửa" Width="100" Padding="4 5" Margin="10 0" Click="UpdateBook" />
+                <Button Content="Xoá" Width="100" Padding="4 5" Margin="10 0" Click="DeleteBook" />
+                <Button Content="Tìm kiếm" Width="100" Padding="4 5" Margin="10 0" Click="SearchBook" />
+                <Button Content="Làm mới" Width="100" Padding="4 5" Margin="10 0" Click="LoadBlank" />
+                <Button Content="Thoát" Width="100" Padding="4 5" Margin="10 0" Click="Exit" />
+            </WrapPanel>
+        </Grid>
+    </Grid>
+</Window>
